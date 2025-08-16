@@ -1,0 +1,55 @@
+<odoo>
+  <data>
+   
+    <!-- <record model="ir.ui.view" id="spotboxai.list">
+      <field name="name">spotboxai list</field>
+      <field name="model">spotboxai.spotboxai</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="name"/>
+        </tree>
+      </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="spotboxai.action_window">
+      <field name="name">spotboxai window</field>
+      <field name="res_model">spotboxai.spotboxai</field>
+      <field name="view_mode">tree,form</field>
+    </record>
+
+   
+
+    <menuitem name="spotboxai" id="spotboxai.menu_root"/>
+    <menuitem name="Menu 1" id="spotboxai.menu_1" parent="spotboxai.menu_root"/>
+
+    <menuitem name="List" id="spotboxai.menu_1_list" parent="spotboxai.menu_1"
+              action="spotboxai.action_window"/>-->
+
+        <record id="account_tax_view_tax_form_id" model="ir.ui.view">
+            <field name="inherit_id" ref="account.view_tax_form"/>
+            <field name="mode">primary</field>
+            <field name="model">account.tax</field>
+            <field name="name">account.tax</field>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='name']" position="after">
+                    <field name="state" options="{'no_create_edit': True, 'no_open': True, 'no_create':True}"/>
+                    <field name="city" />
+                </xpath>
+            </field>
+        </record>
+
+
+        <record id="view_account_tax_tree_inherit" model="ir.ui.view">
+            <field name="name">account.tax.tree.inherit</field>
+            <field name="model">account.tax</field>
+            <field name="inherit_id" ref="account.view_tax_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='name']" position="after">
+                    <field name="state"/>
+                    <field name="city" />
+                </xpath>
+            </field>
+        </record> 
+
+      </data>
+    </odoo>
